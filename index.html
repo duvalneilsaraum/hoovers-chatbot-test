@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,6 +15,27 @@
         h1 {
             color: #333;
         }
+
+        #hoovers-chat-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #A52620;
+            color: white;
+            min-height: 80px;
+            padding: 18px 28px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            z-index: 9999;
+        }
+
+        #hoovers-chat-button:hover {
+            background-color: #85201A;
+        }
     </style>
 </head>
 
@@ -27,14 +47,11 @@
         This page is used for internal testing of the Zoom Virtual Agent.
     </p>
 
-    <!-- Zoom Contact Center Web Chat SDK -->
-    <script
-        type="module"
-        src="https://us01ccistatic.zoom.us/us01cci/web-sdk/chat-client.js"
-        data-chat-entry-id="6Ow25DiUQ5eAAOPD10VczA"
-        data-env="us01"
-        data-apikey="J5VlEm3ES2O8OnCRE9v2Cg">
-    </script>
+    <button id="hoovers-chat-button" type="button">
+        Need help? Chat with us
+    </button>
+
+   <script type="module" src="https://us01ccistatic.zoom.us/us01cci/web-sdk/chat-client.js" data-apikey="J5VlEm3ES2O8OnCRE9v2Cg" data-env="us01"></script>
 
 </body>
 </html>
