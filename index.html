@@ -51,6 +51,22 @@
         Need help? Chat with us
     </button>
 
+    <script>
+    window.addEventListener("zoomCampaignSdk:ready", () => {
+        const button = document.getElementById("hoovers-chat-button");
+
+        if (!button || !window.zoomCampaignSdk) return;
+
+        window.zoomCampaignSdk.on("open", () => {
+            button.style.display = "none";
+        });
+
+        window.zoomCampaignSdk.on("close", () => {
+            button.style.display = "";
+        });
+    }, { once: true });
+</script>
+
    <script type="module" src="https://us01ccistatic.zoom.us/us01cci/web-sdk/chat-client.js" data-apikey="J5VlEm3ES2O8OnCRE9v2Cg" data-env="us01"></script>
 
 </body>
