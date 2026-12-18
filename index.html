@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>Hoover's Hatchery - Chatbot Button Preview</title>
 
@@ -15,65 +16,58 @@
             margin: 0;
             padding: 40px;
             font-family: Arial, sans-serif;
-            background: #ffffff;
             color: #333333;
+            background: #ffffff;
             min-height: 100vh;
-            min-height: 100dvh;
-            display: flex;
-            flex-direction: column;
         }
 
         h1 {
             margin-top: 0;
+            font-size: 28px;
         }
 
-        .comparison {
-            margin-top: auto;
+        .navigation {
             display: flex;
-            justify-content: center;
-            align-items: flex-end;
             flex-wrap: wrap;
-            gap: 32px;
-            padding-top: 40px;
+            gap: 12px;
+            margin: 25px 0;
         }
 
-        .option {
-            margin: 0;
-            text-align: center;
-        }
-
-        .launcher-image {
-            display: block;
-            height: auto;
-            margin: 0 auto;
-        }
-
-        .small .launcher-image {
-            width: 140px;
-        }
-
-        .medium .launcher-image {
-            width: 180px;
-        }
-
-        .large .launcher-image {
-            width: 220px;
-        }
-
-        .option-name {
-            font-size: 16px;
-            font-weight: bold;
-            margin-top: 12px;
-        }
-
-        .dimensions {
+        .navigation a {
+            padding: 12px 20px;
+            border: 1px solid #cccccc;
+            border-radius: 8px;
+            color: #333333;
+            text-decoration: none;
             font-size: 14px;
-            color: #666666;
-            margin-top: 5px;
         }
 
-        .mobile-size {
-            display: none;
+        .navigation a:hover {
+            background: #f4f4f4;
+        }
+
+        .navigation a[aria-current="page"] {
+            background: #A52620;
+            border-color: #A52620;
+            color: white;
+        }
+
+        .preview-details {
+            line-height: 1.6;
+        }
+
+        .note {
+            color: #666666;
+            font-size: 14px;
+        }
+
+        .chat-launcher {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            width: var(--desktop-width);
+            height: auto;
+            display: block;
         }
 
         @media (max-width: 600px) {
@@ -82,31 +76,13 @@
             }
 
             h1 {
-                font-size: 24px;
+                font-size: 22px;
             }
 
-            .comparison {
-                gap: 16px;
-            }
-
-            .small .launcher-image {
-                width: 110px;
-            }
-
-            .medium .launcher-image {
-                width: 140px;
-            }
-
-            .large .launcher-image {
-                width: 170px;
-            }
-
-            .desktop-size {
-                display: none;
-            }
-
-            .mobile-size {
-                display: inline;
+            .chat-launcher {
+                width: var(--mobile-width);
+                right: 12px;
+                bottom: 12px;
             }
         }
     </style>
@@ -114,68 +90,98 @@
 
 <body>
 
-    <header>
-        <h1>Hoover's Hatchery - Chatbot Button Preview</h1>
+    <h1>Hoover's Hatchery - Chatbot Button Preview</h1>
 
-        <p>
-            Compare the proposed chatbot button sizes for desktop
-            and mobile devices.
+    <p>Select a size to preview the chatbot launcher
+       in a full browser window.</p>
+
+    <nav class="navigation" aria-label="Button size options">
+        <a href="?size=small" id="nav-small">
+            Option A - Small
+        </a>
+
+        <a href="?size=medium" id="nav-medium">
+            Option B - Medium
+        </a>
+
+        <a href="?size=large" id="nav-large">
+            Option C - Large
+        </a>
+    </nav>
+
+    <section class="preview-details">
+        <h2 id="option-title"></h2>
+
+        <p id="desktop-dimensions"></p>
+        <p id="mobile-dimensions"></p>
+
+        <p class="note">
+            Visual preview only. Chatbot functionality
+            is not enabled on this test website.
         </p>
-
-        <p>
-            Visual preview only. Chatbot functionality requires
-            an authorized website domain.
-        </p>
-    </header>
-
-    <section class="comparison" aria-label="Chatbot button size comparison">
-
-        <figure class="option small">
-            <img
-                src="lets-talk-flock.png"
-                alt="Let's Talk Flock - Ask Our Chatbot"
-                class="launcher-image"
-            >
-            <figcaption>
-                <div class="option-name">Option A - Small</div>
-                <div class="dimensions">
-                    <span class="desktop-size">140 px wide</span>
-                    <span class="mobile-size">110 px wide</span>
-                </div>
-            </figcaption>
-        </figure>
-
-        <figure class="option medium">
-            <img
-                src="lets-talk-flock.png"
-                alt="Let's Talk Flock - Ask Our Chatbot"
-                class="launcher-image"
-            >
-            <figcaption>
-                <div class="option-name">Option B - Medium</div>
-                <div class="dimensions">
-                    <span class="desktop-size">180 px wide</span>
-                    <span class="mobile-size">140 px wide</span>
-                </div>
-            </figcaption>
-        </figure>
-
-        <figure class="option large">
-            <img
-                src="lets-talk-flock.png"
-                alt="Let's Talk Flock - Ask Our Chatbot"
-                class="launcher-image"
-            >
-            <figcaption>
-                <div class="option-name">Option C - Large</div>
-                <div class="dimensions">
-                    <span class="desktop-size">220 px wide</span>
-                    <span class="mobile-size">170 px wide</span>
-                </div>
-            </figcaption>
-        </figure>
-
     </section>
+
+    <img
+        src="lets-talk-flock.png"
+        class="chat-launcher"
+        alt="Let's Talk Flock - Ask Our Chatbot"
+    >
+
+    <script>
+        const sizes = {
+            small: {
+                name: "Option A - Small",
+                desktop: 140,
+                mobile: 110
+            },
+            medium: {
+                name: "Option B - Medium",
+                desktop: 180,
+                mobile: 140
+            },
+            large: {
+                name: "Option C - Large",
+                desktop: 220,
+                mobile: 170
+            }
+        };
+
+        const params = new URLSearchParams(
+            window.location.search
+        );
+
+        const requestedSize = params.get("size");
+
+        const selectedSize =
+            ["small", "medium", "large"].includes(requestedSize)
+                ? requestedSize
+                : "medium";
+
+        const config = sizes[selectedSize];
+
+        document.documentElement.style.setProperty(
+            "--desktop-width",
+            config.desktop + "px"
+        );
+
+        document.documentElement.style.setProperty(
+            "--mobile-width",
+            config.mobile + "px"
+        );
+
+        document.getElementById("option-title").textContent =
+            config.name;
+
+        document.getElementById("desktop-dimensions").textContent =
+            "Desktop width: " + config.desktop + " px";
+
+        document.getElementById("mobile-dimensions").textContent =
+            "Mobile width: " + config.mobile + " px";
+
+        document.getElementById(
+            "nav-" + selectedSize
+        ).setAttribute("aria-current", "page");
+    </script>
 
 </body>
 </html>
