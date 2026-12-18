@@ -4,70 +4,178 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Hoover's Hatchery Virtual Assistant Test</title>
+    <title>Hoover's Hatchery - Chatbot Button Preview</title>
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
+            margin: 0;
+            padding: 40px;
             font-family: Arial, sans-serif;
-            margin: 40px;
+            background: #ffffff;
+            color: #333333;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
         }
 
         h1 {
-            color: #333;
+            margin-top: 0;
         }
 
-        #hoovers-chat-button {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background-color: #A52620;
-            color: white;
-            min-height: 80px;
-            padding: 18px 28px;
-            font-size: 18px;
+        .comparison {
+            margin-top: auto;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 32px;
+            padding-top: 40px;
+        }
+
+        .option {
+            margin: 0;
+            text-align: center;
+        }
+
+        .launcher-image {
+            display: block;
+            height: auto;
+            margin: 0 auto;
+        }
+
+        .small .launcher-image {
+            width: 140px;
+        }
+
+        .medium .launcher-image {
+            width: 180px;
+        }
+
+        .large .launcher-image {
+            width: 220px;
+        }
+
+        .option-name {
+            font-size: 16px;
             font-weight: bold;
-            border: none;
-            border-radius: 40px;
-            cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-            z-index: 9999;
+            margin-top: 12px;
         }
 
-        #hoovers-chat-button:hover {
-            background-color: #85201A;
+        .dimensions {
+            font-size: 14px;
+            color: #666666;
+            margin-top: 5px;
+        }
+
+        .mobile-size {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .comparison {
+                gap: 16px;
+            }
+
+            .small .launcher-image {
+                width: 110px;
+            }
+
+            .medium .launcher-image {
+                width: 140px;
+            }
+
+            .large .launcher-image {
+                width: 170px;
+            }
+
+            .desktop-size {
+                display: none;
+            }
+
+            .mobile-size {
+                display: inline;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <h1>Hoover's Hatchery Virtual Assistant Test</h1>
+    <header>
+        <h1>Hoover's Hatchery - Chatbot Button Preview</h1>
 
-    <p>
-        This page is used for internal testing of the Zoom Virtual Agent.
-    </p>
+        <p>
+            Compare the proposed chatbot button sizes for desktop
+            and mobile devices.
+        </p>
 
-    <button id="hoovers-chat-button" type="button">
-        Need help? Chat with us
-    </button>
+        <p>
+            Visual preview only. Chatbot functionality requires
+            an authorized website domain.
+        </p>
+    </header>
 
-    <script>
-    window.addEventListener("zoomCampaignSdk:ready", () => {
-        const button = document.getElementById("hoovers-chat-button");
+    <section class="comparison" aria-label="Chatbot button size comparison">
 
-        if (!button || !window.zoomCampaignSdk) return;
+        <figure class="option small">
+            <img
+                src="lets-talk-flock.png"
+                alt="Let's Talk Flock - Ask Our Chatbot"
+                class="launcher-image"
+            >
+            <figcaption>
+                <div class="option-name">Option A - Small</div>
+                <div class="dimensions">
+                    <span class="desktop-size">140 px wide</span>
+                    <span class="mobile-size">110 px wide</span>
+                </div>
+            </figcaption>
+        </figure>
 
-        window.zoomCampaignSdk.on("open", () => {
-            button.style.display = "none";
-        });
+        <figure class="option medium">
+            <img
+                src="lets-talk-flock.png"
+                alt="Let's Talk Flock - Ask Our Chatbot"
+                class="launcher-image"
+            >
+            <figcaption>
+                <div class="option-name">Option B - Medium</div>
+                <div class="dimensions">
+                    <span class="desktop-size">180 px wide</span>
+                    <span class="mobile-size">140 px wide</span>
+                </div>
+            </figcaption>
+        </figure>
 
-        window.zoomCampaignSdk.on("close", () => {
-            button.style.display = "";
-        });
-    }, { once: true });
-</script>
+        <figure class="option large">
+            <img
+                src="lets-talk-flock.png"
+                alt="Let's Talk Flock - Ask Our Chatbot"
+                class="launcher-image"
+            >
+            <figcaption>
+                <div class="option-name">Option C - Large</div>
+                <div class="dimensions">
+                    <span class="desktop-size">220 px wide</span>
+                    <span class="mobile-size">170 px wide</span>
+                </div>
+            </figcaption>
+        </figure>
 
-   <script type="module" src="https://us01ccistatic.zoom.us/us01cci/web-sdk/chat-client.js" data-apikey="J5VlEm3ES2O8OnCRE9v2Cg" data-env="us01"></script>
+    </section>
 
 </body>
 </html>
